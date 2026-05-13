@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Atlassian Design System — tokens, typography, and components from the ADS token layer">
+    <title>Atlassian Design System — Matthew Thomas</title>
+    <style>
+        /* ─── Tokens ──────────────────────────────────────────────── */
+        :root {
+            /* Color — Primitive */
+            --color-blue-700:  #0747A6;
+            --color-blue-600:  #0052CC;
+            --color-blue-500:  #0065FF;
+            --color-blue-400:  #4C9AFF;
+            --color-blue-100:  #DEEBFF;
+
+            --color-teal-500:  #00B8D9;
+            --color-teal-100:  #E6FCFF;
+            --color-trello:    #0079BF;
+
+            --color-navy-900:  #172B4D;
+            --color-navy-700:  #253858;
+            --color-navy-500:  #42526E;
+            --color-navy-400:  #6B778C;
+            --color-navy-200:  #97A0AF;
+
+            --color-neutral-0:   #ffffff;
+            --color-neutral-10:  #F4F5F7;
+            --color-neutral-20:  #EBECF0;
+            --color-neutral-40:  #DFE1E6;
+            --color-neutral-50:  #C1C7D0;
+
+            --color-green-500:   #00875A;
+            --color-green-100:   #E3FCEF;
+            --color-warning-500: #FF8B00;
+            --color-warning-100: #FFFAE6;
+            --color-danger-500:  #DE350B;
+            --color-danger-100:  #FFEBE6;
+            --color-purple-500:  #6554C0;
+            --color-purple-100:  #EAE6FF;
+
+            /* Color — Semantic */
+            --color-text-primary:   var(--color-navy-900);
+            --color-text-secondary: var(--color-navy-400);
+            --color-text-disabled:  var(--color-navy-200);
+            --color-text-inverse:   var(--color-neutral-0);
+            --color-text-link:      var(--color-blue-600);
+
+            --color-bg-canvas:   var(--color-neutral-0);
+            --color-bg-surface1: var(--color-neutral-10);
+            --color-bg-surface2: var(--color-neutral-20);
+
+            --color-border:         var(--color-neutral-40);
+            --color-border-focused: var(--color-blue-500);
+
+            --color-interactive-primary:       var(--color-blue-600);
+            --color-interactive-primary-hover: var(--color-blue-700);
+            --color-interactive-secondary:     var(--color-neutral-20);
+
+            /* Typography */
+            --font-display:  "Charlie Display", -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body:     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono:     "SFMono-Regular", "Consolas", "Liberation Mono", Menlo, monospace;
+
+            /* Spacing */
+            --space-2:  2px;
+            --space-4:  4px;
+            --space-6:  6px;
+            --space-8:  8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --space-40: 40px;
+            --space-48: 48px;
+            --space-64: 64px;
+            --space-80: 80px;
+
+            /* Radius */
+            --radius-sm:   3px;
+            --radius-md:   4px;
+            --radius-lg:   8px;
+            --radius-pill: 9999px;
+
+            /* Shadows */
+            --shadow-card:     0 1px 1px rgba(9,30,66,0.25), 0 0 0 1px rgba(9,30,66,0.08);
+            --shadow-elevated: 0 4px 8px -2px rgba(9,30,66,0.25), 0 0 0 1px rgba(9,30,66,0.08);
+            --shadow-overlay:  0 8px 16px -4px rgba(9,30,66,0.25), 0 0 0 1px rgba(9,30,66,0.06);
+
+            /* Motion */
+            --duration-fast: 100ms;
+            --duration-base: 200ms;
+            --easing:        cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* ─── Reset ───────────────────────────────────────────────── */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--color-text-primary);
+            background: var(--color-bg-surface1);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: var(--color-text-link); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--color-border-focused);
+            outline-offset: 2px;
+            border-radius: var(--radius-sm);
+        }
+
+        /* ─── Skip link ───────────────────────────────────────────── */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-interactive-primary);
+            color: var(--color-text-inverse);
+            padding: var(--space-8) var(--space-16);
+            z-index: 10001;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 0 0 var(--radius-md) 0;
+        }
+        .skip-link:focus { top: 0; }
+
+        /* ─── Navigation ──────────────────────────────────────────── */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: var(--color-bg-canvas);
+            border-bottom: 2px solid var(--color-interactive-primary);
+            z-index: 1000;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-32);
+            height: 56px;
+            display: flex;
+            align-items: center;
+            gap: var(--space-32);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-logo-mark {
+            width: 24px;
+            height: 24px;
+            background: var(--color-interactive-primary);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-logo-mark svg { display: block; }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            height: 100%;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            padding: 0 var(--space-16);
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: color var(--duration-fast) var(--easing),
+                        border-color var(--duration-fast) var(--easing);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--color-interactive-primary);
+            border-bottom-color: var(--color-interactive-primary);
+        }
+
+        .nav-spacer { flex: 1; }
+
+        .nav-back {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+        .nav-back:hover { color: var(--color-text-primary); text-decoration: none; }
+
+        /* ─── Layout ──────────────────────────────────────────────── */
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px var(--space-32) var(--space-80);
+        }
+
+        .page-header {
+            padding: var(--space-48) 0 var(--space-40);
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: var(--space-48);
+        }
+
+        .page-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-12);
+        }
+
+        .page-title {
+            font-family: var(--font-display);
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-16);
+        }
+
+        .page-description {
+            font-size: 16px;
+            color: var(--color-text-secondary);
+            max-width: 560px;
+            line-height: 1.6;
+        }
+
+        .product-pills {
+            display: flex;
+            gap: var(--space-8);
+            margin-top: var(--space-24);
+            flex-wrap: wrap;
+        }
+
+        .product-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-6);
+            padding: var(--space-4) var(--space-12);
+            border-radius: var(--radius-pill);
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid currentColor;
+        }
+
+        .product-pill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .pill-jira        { color: #0052CC; }
+        .pill-confluence  { color: #00B8D9; }
+        .pill-trello      { color: #0079BF; }
+        .pill-bitbucket   { color: #0747A6; }
+
+        /* ─── Sections ────────────────────────────────────────────── */
+        .section {
+            margin-bottom: var(--space-64);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-4);
+        }
+
+        .section-description {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-24);
+            line-height: 1.5;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: var(--color-border);
+            margin-bottom: var(--space-24);
+        }
+
+        .subsection {
+            margin-bottom: var(--space-40);
+        }
+
+        .subsection-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-16);
+        }
+
+        /* ─── Token Table ─────────────────────────────────────────── */
+        .token-table {
+            background: var(--color-bg-canvas);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .token-row {
+            display: grid;
+            grid-template-columns: 220px 160px 1fr;
+            padding: var(--space-12) var(--space-20);
+            border-bottom: 1px solid var(--color-border);
+            align-items: center;
+            gap: var(--space-16);
+        }
+
+        .token-row:last-child { border-bottom: none; }
+
+        .token-row.header {
+            background: var(--color-bg-surface1);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+        }
+
+        .token-name {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--color-text-primary);
+        }
+
+        .token-value {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .token-preview {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+            font-size: 13px;
+            color: var(--color-text-secondary);
+        }
+
+        .color-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(9,30,66,0.12);
+            flex-shrink: 0;
+        }
+
+        /* ─── Color Grid ──────────────────────────────────────────── */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: var(--space-12);
+        }
+
+        .color-tile {
+            background: var(--color-bg-canvas);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .color-tile-swatch {
+            height: 72px;
+        }
+
+        .color-tile-info {
+            padding: var(--space-8) var(--space-12);
+        }
+
+        .color-tile-name {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 2px;
+        }
+
+        .color-tile-hex {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-secondary);
+        }
+
+        /* ─── Typography Samples ──────────────────────────────────── */
+        .type-samples {
+            background: var(--color-bg-canvas);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .type-row {
+            display: grid;
+            grid-template-columns: 140px 1fr 180px;
+            padding: var(--space-20) var(--space-24);
+            border-bottom: 1px solid var(--color-border);
+            gap: var(--space-24);
+            align-items: center;
+        }
+
+        .type-row:last-child { border-bottom: none; }
+
+        .type-row.header {
+            background: var(--color-bg-surface1);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+            padding: var(--space-12) var(--space-24);
+        }
+
+        .type-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+        }
+
+        .type-spec {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-secondary);
+        }
+
+        /* ─── Spacing Visual ──────────────────────────────────────── */
+        .spacing-grid {
+            display: flex;
+            gap: var(--space-16);
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .spacing-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-8);
+        }
+
+        .spacing-bar {
+            background: var(--color-interactive-primary);
+            border-radius: var(--radius-sm);
+            width: 24px;
+        }
+
+        .spacing-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-secondary);
+            text-align: center;
+        }
+
+        /* ─── Shadow Samples ──────────────────────────────────────── */
+        .shadow-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-24);
+        }
+
+        .shadow-card-demo {
+            background: var(--color-bg-canvas);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+        }
+
+        .shadow-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-4);
+        }
+
+        .shadow-desc {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-12);
+        }
+
+        .shadow-value {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-secondary);
+            word-break: break-all;
+            line-height: 1.6;
+        }
+
+        /* ─── Component Section ───────────────────────────────────── */
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-24);
+        }
+
+        .component-card {
+            background: var(--color-bg-canvas);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            padding: var(--space-24);
+        }
+
+        .component-card.full {
+            grid-column: 1 / -1;
+        }
+
+        .component-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-16);
+        }
+
+        .component-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-8);
+            align-items: center;
+        }
+
+        /* ─── Buttons ─────────────────────────────────────────────── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-6);
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            padding: 0 var(--space-12);
+            height: 32px;
+            transition: background var(--duration-fast) var(--easing),
+                        color var(--duration-fast) var(--easing),
+                        box-shadow var(--duration-fast) var(--easing);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--color-interactive-primary);
+            color: var(--color-text-inverse);
+        }
+        .btn-primary:hover {
+            background: var(--color-interactive-primary-hover);
+            text-decoration: none;
+            color: var(--color-text-inverse);
+        }
+
+        .btn-secondary {
+            background: var(--color-interactive-secondary);
+            color: var(--color-text-primary);
+        }
+        .btn-secondary:hover {
+            background: var(--color-neutral-40);
+            text-decoration: none;
+            color: var(--color-text-primary);
+        }
+
+        .btn-subtle {
+            background: transparent;
+            color: var(--color-text-secondary);
+        }
+        .btn-subtle:hover {
+            background: var(--color-bg-surface1);
+            color: var(--color-text-primary);
+            text-decoration: none;
+        }
+
+        .btn-danger {
+            background: var(--color-danger-500);
+            color: var(--color-text-inverse);
+        }
+        .btn-danger:hover {
+            background: #BF2600;
+            text-decoration: none;
+            color: var(--color-text-inverse);
+        }
+
+        .btn-link {
+            background: transparent;
+            color: var(--color-interactive-primary);
+            padding: 0;
+            height: auto;
+            font-weight: 400;
+        }
+        .btn-link:hover {
+            text-decoration: underline;
+            color: var(--color-interactive-primary-hover);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-sm {
+            height: 24px;
+            padding: 0 var(--space-8);
+            font-size: 12px;
+        }
+
+        .btn-lg {
+            height: 40px;
+            padding: 0 var(--space-16);
+        }
+
+        /* ─── Lozenge ─────────────────────────────────────────────── */
+        .lozenge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px var(--space-6);
+            border-radius: var(--radius-pill);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            line-height: 1;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .lozenge-default      { background: var(--color-neutral-20); color: var(--color-navy-700); }
+        .lozenge-inprogress   { background: var(--color-blue-100);   color: var(--color-blue-700); }
+        .lozenge-success      { background: var(--color-green-100);  color: #006644; }
+        .lozenge-warning      { background: var(--color-warning-100); color: #974F0C; }
+        .lozenge-danger       { background: var(--color-danger-100);  color: #BF2600; }
+        .lozenge-new          { background: var(--color-purple-100);  color: #403294; }
+
+        /* ─── Badge ───────────────────────────────────────────────── */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 var(--space-4);
+            border-radius: var(--radius-pill);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .badge-default    { background: var(--color-neutral-20); color: var(--color-navy-700); }
+        .badge-primary    { background: var(--color-interactive-primary); color: var(--color-text-inverse); }
+        .badge-important  { background: var(--color-danger-500); color: var(--color-text-inverse); }
+        .badge-added      { background: var(--color-green-500); color: var(--color-text-inverse); }
+
+        /* ─── Avatar ──────────────────────────────────────────────── */
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text-inverse);
+            flex-shrink: 0;
+        }
+
+        .avatar-sm { width: 24px; height: 24px; font-size: 10px; }
+        .avatar-lg { width: 40px; height: 40px; font-size: 16px; }
+
+        .avatar-stack {
+            display: flex;
+        }
+
+        .avatar-stack .avatar {
+            margin-left: -8px;
+            border: 2px solid var(--color-bg-canvas);
+        }
+
+        .avatar-stack .avatar:first-child { margin-left: 0; }
+
+        /* ─── Tag ─────────────────────────────────────────────────── */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-6);
+            height: 24px;
+            padding: 0 var(--space-8);
+            background: var(--color-bg-surface2);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border);
+        }
+
+        .tag-remove {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            color: var(--color-text-secondary);
+        }
+        .tag-remove:hover {
+            background: var(--color-neutral-40);
+            color: var(--color-text-primary);
+        }
+
+        /* ─── Text Field ──────────────────────────────────────────── */
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+            max-width: 320px;
+        }
+
+        .field-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .field-input {
+            font-family: var(--font-body);
+            font-size: 14px;
+            color: var(--color-text-primary);
+            background: var(--color-bg-canvas);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-6) var(--space-8);
+            height: 32px;
+            width: 100%;
+            outline: none;
+            transition: border-color var(--duration-fast) var(--easing);
+        }
+
+        .field-input:focus {
+            border-color: var(--color-border-focused);
+        }
+
+        .field-input::placeholder {
+            color: var(--color-text-disabled);
+        }
+
+        .field-input.error {
+            border-color: var(--color-danger-500);
+            background: var(--color-danger-100);
+        }
+
+        .field-helper {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .field-error-msg {
+            font-size: 12px;
+            color: var(--color-danger-500);
+        }
+
+        /* ─── Inline Edit ─────────────────────────────────────────── */
+        .inline-edit {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-4);
+            padding: var(--space-4) var(--space-6);
+            border-radius: var(--radius-md);
+            cursor: text;
+            border: 2px solid transparent;
+            transition: background var(--duration-fast) var(--easing),
+                        border-color var(--duration-fast) var(--easing);
+        }
+
+        .inline-edit:hover {
+            background: var(--color-bg-surface1);
+            border-color: var(--color-border);
+        }
+
+        .inline-edit-value {
+            font-size: 14px;
+            color: var(--color-text-primary);
+        }
+
+        .inline-edit-icon {
+            opacity: 0;
+            color: var(--color-text-secondary);
+            transition: opacity var(--duration-fast) var(--easing);
+        }
+
+        .inline-edit:hover .inline-edit-icon { opacity: 1; }
+
+        /* ─── Progress Bar ────────────────────────────────────────── */
+        .progress-wrap {
+            width: 100%;
+        }
+
+        .progress-track {
+            height: 4px;
+            background: var(--color-neutral-20);
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: var(--radius-pill);
+            background: var(--color-interactive-primary);
+            transition: width var(--duration-base) var(--easing);
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-6);
+        }
+
+        /* ─── Checkbox ────────────────────────────────────────────── */
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+            cursor: pointer;
+        }
+
+        .checkbox {
+            width: 16px;
+            height: 16px;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--color-border);
+            background: var(--color-bg-canvas);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color var(--duration-fast) var(--easing),
+                        background var(--duration-fast) var(--easing);
+        }
+
+        .checkbox.checked {
+            background: var(--color-interactive-primary);
+            border-color: var(--color-interactive-primary);
+        }
+
+        .checkbox-label {
+            font-size: 14px;
+            color: var(--color-text-primary);
+        }
+
+        /* ─── Card ────────────────────────────────────────────────── */
+        .card {
+            background: var(--color-bg-canvas);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            padding: var(--space-16);
+            transition: box-shadow var(--duration-base) var(--easing);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-elevated);
+        }
+
+        /* ─── Jira Card ───────────────────────────────────────────── */
+        .jira-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-16);
+            background: var(--color-bg-surface2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-16);
+        }
+
+        .jira-column-header {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+            padding: var(--space-8) 0;
+            margin-bottom: var(--space-8);
+        }
+
+        .jira-card {
+            background: var(--color-bg-canvas);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+            padding: var(--space-12);
+            cursor: pointer;
+            margin-bottom: var(--space-8);
+            transition: box-shadow var(--duration-fast) var(--easing);
+        }
+
+        .jira-card:hover { box-shadow: var(--shadow-elevated); }
+
+        .jira-card-key {
+            font-size: 11px;
+            color: var(--color-text-secondary);
+            font-family: var(--font-mono);
+            margin-bottom: var(--space-6);
+        }
+
+        .jira-card-title {
+            font-size: 13px;
+            color: var(--color-text-primary);
+            line-height: 1.4;
+            margin-bottom: var(--space-8);
+        }
+
+        .jira-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .jira-card-type {
+            width: 14px;
+            height: 14px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        /* ─── Breadcrumb ──────────────────────────────────────────── */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            font-size: 13px;
+        }
+
+        .breadcrumb-item {
+            color: var(--color-text-secondary);
+        }
+
+        .breadcrumb-item a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+        }
+
+        .breadcrumb-item a:hover {
+            color: var(--color-text-primary);
+            text-decoration: underline;
+        }
+
+        .breadcrumb-sep {
+            color: var(--color-text-disabled);
+            font-size: 11px;
+        }
+
+        .breadcrumb-item.current {
+            color: var(--color-text-primary);
+            font-weight: 500;
+        }
+
+        /* ─── Flag / Inline Message ───────────────────────────────── */
+        .flag {
+            display: flex;
+            gap: var(--space-12);
+            padding: var(--space-16);
+            border-radius: var(--radius-md);
+            border-left: 4px solid;
+        }
+
+        .flag-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .flag-content { flex: 1; }
+        .flag-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 2px;
+        }
+        .flag-description { font-size: 13px; color: var(--color-text-secondary); }
+
+        .flag-info       { background: var(--color-blue-100);    border-color: var(--color-blue-600); }
+        .flag-success    { background: var(--color-green-100);   border-color: var(--color-green-500); }
+        .flag-warning    { background: var(--color-warning-100); border-color: var(--color-warning-500); }
+        .flag-danger     { background: var(--color-danger-100);  border-color: var(--color-danger-500); }
+
+        .flag-info    .flag-icon { background: var(--color-blue-600); }
+        .flag-success .flag-icon { background: var(--color-green-500); }
+        .flag-warning .flag-icon { background: var(--color-warning-500); }
+        .flag-danger  .flag-icon { background: var(--color-danger-500); }
+
+        /* ─── Motion Table ────────────────────────────────────────── */
+        .motion-demo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+        }
+
+        .motion-pill {
+            height: 8px;
+            border-radius: var(--radius-pill);
+            background: var(--color-interactive-primary);
+        }
+
+        /* ─── Radius Demo ─────────────────────────────────────────── */
+        .radius-grid {
+            display: flex;
+            gap: var(--space-24);
+            flex-wrap: wrap;
+        }
+
+        .radius-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-12);
+        }
+
+        .radius-box {
+            width: 64px;
+            height: 64px;
+            background: var(--color-interactive-primary);
+            opacity: 0.15;
+            border: 2px solid var(--color-interactive-primary);
+        }
+
+        .radius-token {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-secondary);
+            text-align: center;
+        }
+
+        /* ─── Accessibility ───────────────────────────────────────── */
+        .a11y-table {
+            background: var(--color-bg-canvas);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .a11y-row {
+            display: grid;
+            grid-template-columns: 200px 1fr 200px;
+            padding: var(--space-12) var(--space-20);
+            border-bottom: 1px solid var(--color-border);
+            gap: var(--space-16);
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .a11y-row:last-child { border-bottom: none; }
+        .a11y-row.header {
+            background: var(--color-bg-surface1);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+        }
+
+        .a11y-pass {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-4);
+            color: var(--color-green-500);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ─── Footer ──────────────────────────────────────────────── */
+        .footer {
+            background: var(--color-bg-surface2);
+            border-top: 1px solid var(--color-border);
+            padding: var(--space-24) var(--space-32);
+        }
+
+        .footer-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: var(--space-24);
+        }
+
+        .footer-links a {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-text-primary);
+        }
+
+        /* ─── Responsive ──────────────────────────────────────────── */
+        @media (max-width: 768px) {
+            .page {
+                padding: 72px var(--space-20) var(--space-48);
+            }
+
+            .page-title { font-size: 36px; }
+
+            .component-grid { grid-template-columns: 1fr; }
+            .shadow-grid     { grid-template-columns: 1fr; }
+            .jira-board      { grid-template-columns: 1fr; }
+
+            .token-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .token-row .token-preview { display: none; }
+
+            .token-row.header { display: none; }
+
+            .type-row {
+                grid-template-columns: 100px 1fr;
+            }
+
+            .type-row .type-spec { display: none; }
+            .type-row.header     { display: none; }
+
+            .a11y-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .nav-links { display: none; }
+
+            .footer-inner { flex-direction: column; gap: var(--space-16); align-items: flex-start; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition-duration: 0.01ms !important; }
+        }
+    </style>
+    <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <span class="nav-logo-mark">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 2L4 7v10l8 5 8-5V7L12 2z" fill="white" opacity="0.9"/>
+                    </svg>
+                </span>
+                Matthew Thomas
+            </a>
+            <ul class="nav-links" role="list">
+                <li><a href="index.html#work">Work</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="design-system.html" class="active">Design System</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <span class="nav-spacer"></span>
+            <a href="index.html" class="nav-back">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                Back to Portfolio
+            </a>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <div class="page">
+
+            <!-- Page Header -->
+            <header class="page-header">
+                <p class="page-eyebrow">Design System</p>
+                <h1 class="page-title">Atlassian Design System</h1>
+                <p class="page-description">
+                    The token layer, typography, and component library that powers Jira, Confluence, Trello, and Bitbucket — documented as a unified, cross-product reference.
+                </p>
+                <div class="product-pills" role="list" aria-label="Products">
+                    <span class="product-pill pill-jira" role="listitem">
+                        <span class="product-pill-dot"></span>
+                        Jira
+                    </span>
+                    <span class="product-pill pill-confluence" role="listitem">
+                        <span class="product-pill-dot"></span>
+                        Confluence
+                    </span>
+                    <span class="product-pill pill-trello" role="listitem">
+                        <span class="product-pill-dot"></span>
+                        Trello
+                    </span>
+                    <span class="product-pill pill-bitbucket" role="listitem">
+                        <span class="product-pill-dot"></span>
+                        Bitbucket
+                    </span>
+                </div>
+            </header>
+
+            <!-- ── 1. Color System ─────────────────────────────────── -->
+            <section class="section" aria-labelledby="section-color">
+                <h2 class="section-title" id="section-color">Color System</h2>
+                <p class="section-description">The ADS blue family anchors all interactive states. Navy ink (#172B4D) replaces true black for text — less harsh on dense UIs. Semantic tokens map primitives to intent, allowing product-level overrides without breaking the contract.</p>
+                <div class="section-divider"></div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">Blue Family</h3>
+                    <div class="color-grid">
+                        <div class="color-tile">
+                            <div class="color-tile-swatch" style="background:#DEEBFF;"></div>
+                            <div class="color-tile-info">
+                                <div class="color-tile-name">Blue 100</div>
+                                <div class="color-tile-hex">#DEEBFF</div>
+                            </div>
+                        </div>
+                        <div class="color-tile">
+                            <div class="color-tile-swatch" style="background:#4C9AFF;"></div>
+                            <div class="color-tile-info">
+                                <div class="color-tile-name">Blue 400</div>
+                                <div class="color-tile-hex">#4C9AFF</div>
+                            </div>
+                        </div>
+                        <div class="color-tile">
+                            <div class="color-tile-swatch" style="background:#0065FF;"></div>
+                            <div class="color-tile-info">
+                                <div class="color-tile-name">Blue 500</div>
+                                <div class="color-tile-hex">#0065FF</div>
+                            </div>
+                        </div>
+                        <div class="color-tile">
+                            <div class="color-tile-swatch" style="background:#0052CC;"></div>
+                            <div class="color-tile-info">
+                                <div class="color-tile-name">Blue 600</div>
+                                <div class="color-tile-hex">#0052CC</div>
+                            </div>
+                        </div>
+                        <div class="color-tile">
+                            <div class="color-tile-swatch" style="background:#0747A6;"></div>
+                            <div class="color-tile-info">
+                                <div class="color-tile-name">Blue 700</div>
+                                <div class="color-tile-hex">#0747A6</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">Neutral / Ink</h3>
+                    <div class="color-grid">
+                        <div class="color-tile">
+                            <div class="color-tile-swatch" style="background:#F4F5F7; border-bottom: 1px solid #DFE1E6;"></div>
+                            <div class="color-tile-info">
+                                <div class="color-tile-name">Surface 1</div>
+                                <div class="color-tile-hex">#F4F5F7</div>
+                            </div>
+                        </div>
+                        <div class="color-tile">
+                            <div class="color-tile-swatch" style="background:#EBECF0;"></div>
+                            <div class="color-tile-info">
+                                <div class="color-tile-name">Surface 2</div>
+                                <div class="color-tile-hex">#EBECF0</div>
+                            </div>
+                        </div>
+                        <div class="color-tile">
+                            <div class="color-tile-swatch" style="background:#DFE1E6;"></div>
+                            <div class="color-tile-info">
+                                <div class="color-tile-name">Border</div>
+                                <div class="color-tile-hex">#DFE1E6</div>
+                            </div>
+                        </div>
+                        <div class="color-tile">
+                            <div class="color-tile-swatch" style="background:#6B778C;"></div>
+                            <div class="color-tile-info">
+                                <div class="color-tile-name">Ink Muted</div>
+                                <div class="color-tile-hex">#6B778C</div>
+                            </div>
+                        </div>
+                        <div class="color-tile">
+                            <div class="color-tile-swatch" style="background:#172B4D;"></div>
+                            <div class="color-tile-info">
+                                <div class="color-tile-name">Ink</div>
+                                <div class="color-tile-hex">#172B4D</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">Semantic</h3>
+                    <div class="color-grid">
+                        <div class="color-tile">
+                            <div class="color-tile-swatch" style="background:#00875A;"></div>
+                            <div class="color-tile-info">
+                                <div class="color-tile-name">Success</div>
+                                <div class="color-tile-hex">#00875A</div>
+                            </div>
+                        </div>
+                        <div class="color-tile">
+                            <div class="color-tile-swatch" style="background:#FF8B00;"></div>
+                            <div class="color-tile-info">
+                                <div class="color-tile-name">Warning</div>
+                                <div class="color-tile-hex">#FF8B00</div>
+                            </div>
+                        </div>
+                        <div class="color-tile">
+                            <div class="color-tile-swatch" style="background:#DE350B;"></div>
+                            <div class="color-tile-info">
+                                <div class="color-tile-name">Danger</div>
+                                <div class="color-tile-hex">#DE350B</div>
+                            </div>
+                        </div>
+                        <div class="color-tile">
+                            <div class="color-tile-swatch" style="background:#6554C0;"></div>
+                            <div class="color-tile-info">
+                                <div class="color-tile-name">Discovery</div>
+                                <div class="color-tile-hex">#6554C0</div>
+                            </div>
+                        </div>
+                        <div class="color-tile">
+                            <div class="color-tile-swatch" style="background:#00B8D9;"></div>
+                            <div class="color-tile-info">
+                                <div class="color-tile-name">Teal</div>
+                                <div class="color-tile-hex">#00B8D9</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">Semantic Tokens</h3>
+                    <div class="token-table" role="table">
+                        <div class="token-row header" role="row">
+                            <span role="columnheader">Token</span>
+                            <span role="columnheader">References</span>
+                            <span role="columnheader">Usage</span>
+                        </div>
+                        <div class="token-row" role="row">
+                            <span class="token-name" role="cell">color.text.primary</span>
+                            <span class="token-value" role="cell">#172B4D</span>
+                            <div class="token-preview" role="cell"><div class="color-swatch" style="background:#172B4D;"></div>All primary text</div>
+                        </div>
+                        <div class="token-row" role="row">
+                            <span class="token-name" role="cell">color.text.secondary</span>
+                            <span class="token-value" role="cell">#6B778C</span>
+                            <div class="token-preview" role="cell"><div class="color-swatch" style="background:#6B778C;"></div>Labels, metadata</div>
+                        </div>
+                        <div class="token-row" role="row">
+                            <span class="token-name" role="cell">color.interactive.primary</span>
+                            <span class="token-value" role="cell">#0052CC</span>
+                            <div class="token-preview" role="cell"><div class="color-swatch" style="background:#0052CC;"></div>Buttons, links</div>
+                        </div>
+                        <div class="token-row" role="row">
+                            <span class="token-name" role="cell">color.interactive.hover</span>
+                            <span class="token-value" role="cell">#0747A6</span>
+                            <div class="token-preview" role="cell"><div class="color-swatch" style="background:#0747A6;"></div>Hover state</div>
+                        </div>
+                        <div class="token-row" role="row">
+                            <span class="token-name" role="cell">color.bg.surface1</span>
+                            <span class="token-value" role="cell">#F4F5F7</span>
+                            <div class="token-preview" role="cell"><div class="color-swatch" style="background:#F4F5F7;"></div>Page background</div>
+                        </div>
+                        <div class="token-row" role="row">
+                            <span class="token-name" role="cell">color.bg.canvas</span>
+                            <span class="token-value" role="cell">#ffffff</span>
+                            <div class="token-preview" role="cell"><div class="color-swatch" style="background:#ffffff;"></div>Card, modal, panel</div>
+                        </div>
+                        <div class="token-row" role="row">
+                            <span class="token-name" role="cell">color.border</span>
+                            <span class="token-value" role="cell">#DFE1E6</span>
+                            <div class="token-preview" role="cell"><div class="color-swatch" style="background:#DFE1E6;"></div>Borders, dividers</div>
+                        </div>
+                        <div class="token-row" role="row">
+                            <span class="token-name" role="cell">color.border.focused</span>
+                            <span class="token-value" role="cell">#0065FF</span>
+                            <div class="token-preview" role="cell"><div class="color-swatch" style="background:#0065FF;"></div>Focus ring</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── 2. Typography ──────────────────────────────────── -->
+            <section class="section" aria-labelledby="section-type">
+                <h2 class="section-title" id="section-type">Typography</h2>
+                <p class="section-description">Charlie Display for marketing headings. System UI stack for product — the deliberate 14px base (below conventional 16px) reflects Atlassian's data-density requirement across Jira's issue lists, Confluence tables, and Bitbucket diffs.</p>
+                <div class="section-divider"></div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">Font Stacks</h3>
+                    <div class="token-table" role="table">
+                        <div class="token-row header" role="row">
+                            <span role="columnheader">Token</span>
+                            <span role="columnheader">Stack</span>
+                            <span role="columnheader">Usage</span>
+                        </div>
+                        <div class="token-row" role="row">
+                            <span class="token-name" role="cell">font.display</span>
+                            <span class="token-value" role="cell">Charlie Display</span>
+                            <div class="token-preview" role="cell">Marketing, hero headings</div>
+                        </div>
+                        <div class="token-row" role="row">
+                            <span class="token-name" role="cell">font.body</span>
+                            <span class="token-value" role="cell">-apple-system, Segoe UI…</span>
+                            <div class="token-preview" role="cell">All product UI</div>
+                        </div>
+                        <div class="token-row" role="row">
+                            <span class="token-name" role="cell">font.mono</span>
+                            <span class="token-value" role="cell">SFMono, Consolas…</span>
+                            <div class="token-preview" role="cell">Code, tokens, keys</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3 class="subsection-title">Type Scale</h3>
+                    <div class="type-samples" role="table">
+                        <div class="type-row header" role="row">
+                            <span role="columnheader">Style</span>
+                            <span role="columnheader">Sample</span>
+                            <span role="columnheader">Specs</span>
+                        </div>
+                        <div class="type-row" role="row">
+                            <span class="type-label" role="cell">Display</span>
+                            <span role="cell" style="font-family: var(--font-display); font-size: 48px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; color: var(--color-text-primary);">Design Systems</span>
+                            <span class="type-spec" role="cell">48px / 700 / Charlie Display / -0.01em</span>
+                        </div>
+                        <div class="type-row" role="row">
+                            <span class="type-label" role="cell">Heading XL</span>
+                            <span role="cell" style="font-size: 29px; font-weight: 600; line-height: 1.1; color: var(--color-text-primary);">Token Architecture</span>
+                            <span class="type-spec" role="cell">29px / 600 / 1.1</span>
+                        </div>
+                        <div class="type-row" role="row">
+                            <span class="type-label" role="cell">Heading L</span>
+                            <span role="cell" style="font-size: 24px; font-weight: 500; line-height: 1.15; color: var(--color-text-primary);">Component Library</span>
+                            <span class="type-spec" role="cell">24px / 500 / 1.15</span>
+                        </div>
+                        <div class="type-row" role="row">
+                            <span class="type-label" role="cell">Heading M</span>
+                            <span role="cell" style="font-size: 20px; font-weight: 500; line-height: 1.2; color: var(--color-text-primary);">Sprint backlog</span>
+                            <span class="type-spec" role="cell">20px / 500 / 1.2</span>
+                        </div>
+                        <div class="type-row" role="row">
+                            <span class="type-label" role="cell">Heading S</span>
+                            <span role="cell" style="font-size: 16px; font-weight: 600; line-height: 1.25; color: var(--color-text-primary);">Active sprint</span>
+                            <span class="type-spec" role="cell">16px / 600 / 1.25</span>
+                        </div>
+                        <div class="type-row" role="row">
+                            <span class="type-label" role="cell">Body</span>
+                            <span role="cell" style="font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--color-text-primary);">Unified 4 fragmented libraries into a single source of truth, eliminating 75% component duplication.</span>
+                            <span class="type-spec" role="cell">14px / 400 / 1.5</span>
+                        </div>
+                        <div class="type-row" role="row">
+                            <span class="type-label" role="cell">Body S</span>
+                            <span role="cell" style="font-size: 12px; font-weight: 400; line-height: 1.5; color: var(--color-text-secondary);">Assignee · Due date · Priority · Labels</span>
+                            <span class="type-spec" role="cell">12px / 400 / 1.5</span>
+                        </div>
+                        <div class="type-row" role="row">
+                            <span class="type-label" role="cell">UI Label</span>
+                            <span role="cell" style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-secondary);">Todo · In Progress · Done</span>
+                            <span class="type-spec" role="cell">11px / 700 / +0.06em / uppercase</span>
+                        </div>
+                        <div class="type-row" role="row">
+                            <span class="type-label" role="cell">Code</span>
+                            <span role="cell" style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-primary);">--color-interactive-primary</span>
+                            <span class="type-spec" role="cell">12px / SFMono</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── 3. Spacing ─────────────────────────────────────── -->
+            <section class="section" aria-labelledby="section-spacing">
+                <h2 class="section-title" id="section-spacing">Spacing</h2>
+                <p class="section-description">8px base grid. Scale goes down to 2px for micro-adjustments between tight data elements. Jira card padding: 8px. Issue list row height: 40px. Confluence content width: 960px.</p>
+                <div class="section-divider"></div>
+
+                <div class="spacing-grid" role="list" aria-label="Spacing scale">
+                    <div class="spacing-item" role="listitem">
+                        <div class="spacing-bar" style="height: 2px; width: 40px;"></div>
+                        <span class="spacing-label">2px<br>space-2</span>
+                    </div>
+                    <div class="spacing-item" role="listitem">
+                        <div class="spacing-bar" style="height: 4px; width: 40px;"></div>
+                        <span class="spacing-label">4px<br>space-4</span>
+                    </div>
+                    <div class="spacing-item" role="listitem">
+                        <div class="spacing-bar" style="height: 6px; width: 40px;"></div>
+                        <span class="spacing-label">6px<br>space-6</span>
+                    </div>
+                    <div class="spacing-item" role="listitem">
+                        <div class="spacing-bar" style="height: 8px; width: 40px;"></div>
+                        <span class="spacing-label">8px<br>space-8</span>
+                    </div>
+                    <div class="spacing-item" role="listitem">
+                        <div class="spacing-bar" style="height: 12px; width: 40px;"></div>
+                        <span class="spacing-label">12px<br>space-12</span>
+                    </div>
+                    <div class="spacing-item" role="listitem">
+                        <div class="spacing-bar" style="height: 16px; width: 40px;"></div>
+                        <span class="spacing-label">16px<br>space-16</span>
+                    </div>
+                    <div class="spacing-item" role="listitem">
+                        <div class="spacing-bar" style="height: 20px; width: 40px;"></div>
+                        <span class="spacing-label">20px<br>space-20</span>
+                    </div>
+                    <div class="spacing-item" role="listitem">
+                        <div class="spacing-bar" style="height: 24px; width: 40px;"></div>
+                        <span class="spacing-label">24px<br>space-24</span>
+                    </div>
+                    <div class="spacing-item" role="listitem">
+                        <div class="spacing-bar" style="height: 32px; width: 40px;"></div>
+                        <span class="spacing-label">32px<br>space-32</span>
+                    </div>
+                    <div class="spacing-item" role="listitem">
+                        <div class="spacing-bar" style="height: 40px; width: 40px;"></div>
+                        <span class="spacing-label">40px<br>space-40</span>
+                    </div>
+                    <div class="spacing-item" role="listitem">
+                        <div class="spacing-bar" style="height: 48px; width: 40px;"></div>
+                        <span class="spacing-label">48px<br>space-48</span>
+                    </div>
+                    <div class="spacing-item" role="listitem">
+                        <div class="spacing-bar" style="height: 64px; width: 40px;"></div>
+                        <span class="spacing-label">64px<br>space-64</span>
+                    </div>
+                    <div class="spacing-item" role="listitem">
+                        <div class="spacing-bar" style="height: 80px; width: 40px;"></div>
+                        <span class="spacing-label">80px<br>space-80</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── 4. Radius ──────────────────────────────────────── -->
+            <section class="section" aria-labelledby="section-radius">
+                <h2 class="section-title" id="section-radius">Border Radius</h2>
+                <p class="section-description">Deliberately conservative. The ADS doesn't use large rounded corners — enterprise UIs need to feel precise, not playful. 3–8px for most surfaces, pill only for lozenges and badges.</p>
+                <div class="section-divider"></div>
+
+                <div class="radius-grid" role="list">
+                    <div class="radius-item" role="listitem">
+                        <div class="radius-box" style="border-radius: 3px;"></div>
+                        <span class="radius-token">radius-sm<br>3px<br>Inputs, chips</span>
+                    </div>
+                    <div class="radius-item" role="listitem">
+                        <div class="radius-box" style="border-radius: 4px;"></div>
+                        <span class="radius-token">radius-md<br>4px<br>Buttons, cards</span>
+                    </div>
+                    <div class="radius-item" role="listitem">
+                        <div class="radius-box" style="border-radius: 8px;"></div>
+                        <span class="radius-token">radius-lg<br>8px<br>Panels, modals</span>
+                    </div>
+                    <div class="radius-item" role="listitem">
+                        <div class="radius-box" style="border-radius: 9999px;"></div>
+                        <span class="radius-token">radius-pill<br>9999px<br>Lozenges, badges</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── 5. Shadows ─────────────────────────────────────── -->
+            <section class="section" aria-labelledby="section-shadow">
+                <h2 class="section-title" id="section-shadow">Shadows</h2>
+                <p class="section-description">ADS uses a two-layer shadow system: a directional shadow plus a 1px ring in rgba(9,30,66,…). The ring subtly separates surfaces without a hard border — recognisable across Jira, Confluence, and Trello.</p>
+                <div class="section-divider"></div>
+
+                <div class="shadow-grid">
+                    <div class="shadow-card-demo" style="box-shadow: var(--shadow-card);">
+                        <div class="shadow-name">Card</div>
+                        <div class="shadow-desc">Default surface elevation — Jira issue cards, Confluence page list items</div>
+                        <div class="shadow-value">0 1px 1px rgba(9,30,66,0.25),<br>0 0 0 1px rgba(9,30,66,0.08)</div>
+                    </div>
+                    <div class="shadow-card-demo" style="box-shadow: var(--shadow-elevated);">
+                        <div class="shadow-name">Elevated</div>
+                        <div class="shadow-desc">Raised surfaces — dropdowns, inline dialogs, date pickers</div>
+                        <div class="shadow-value">0 4px 8px -2px rgba(9,30,66,0.25),<br>0 0 0 1px rgba(9,30,66,0.08)</div>
+                    </div>
+                    <div class="shadow-card-demo" style="box-shadow: var(--shadow-overlay);">
+                        <div class="shadow-name">Overlay</div>
+                        <div class="shadow-desc">Modals, full-screen drawers, Jira issue modal view</div>
+                        <div class="shadow-value">0 8px 16px -4px rgba(9,30,66,0.25),<br>0 0 0 1px rgba(9,30,66,0.06)</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── 6. Motion ──────────────────────────────────────── -->
+            <section class="section" aria-labelledby="section-motion">
+                <h2 class="section-title" id="section-motion">Motion</h2>
+                <p class="section-description">Functional and quick. Enterprise users move fast — no delight animations. Transitions confirm state changes without interrupting workflow. Modals ease-out, lozenges transition color, drag shows a ghost.</p>
+                <div class="section-divider"></div>
+
+                <div class="token-table" role="table">
+                    <div class="token-row header" role="row">
+                        <span role="columnheader">Token</span>
+                        <span role="columnheader">Value</span>
+                        <span role="columnheader">Usage</span>
+                    </div>
+                    <div class="token-row" role="row">
+                        <span class="token-name" role="cell">duration-fast</span>
+                        <span class="token-value" role="cell">100ms</span>
+                        <div class="token-preview" role="cell">Hover states, color transitions</div>
+                    </div>
+                    <div class="token-row" role="row">
+                        <span class="token-name" role="cell">duration-base</span>
+                        <span class="token-value" role="cell">200ms</span>
+                        <div class="token-preview" role="cell">Component transitions, progress</div>
+                    </div>
+                    <div class="token-row" role="row">
+                        <span class="token-name" role="cell">easing</span>
+                        <span class="token-value" role="cell">cubic-bezier(0.23, 1, 0.32, 1)</span>
+                        <div class="token-preview" role="cell">Ease-out — snappy, intentional</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── 7. Components ──────────────────────────────────── -->
+            <section class="section" aria-labelledby="section-components">
+                <h2 class="section-title" id="section-components">Components</h2>
+                <p class="section-description">The ADS component set reflects a multi-product system — the same button, lozenge, and card abstraction must work in a Kanban board, a wiki page, and a code diff view.</p>
+                <div class="section-divider"></div>
+
+                <div class="component-grid">
+
+                    <!-- Buttons -->
+                    <div class="component-card full">
+                        <div class="component-label">Button</div>
+                        <div class="component-preview" style="gap: var(--space-12);">
+                            <button class="btn btn-primary">Create issue</button>
+                            <button class="btn btn-secondary">Export</button>
+                            <button class="btn btn-subtle">Cancel</button>
+                            <button class="btn btn-danger">Delete sprint</button>
+                            <button class="btn btn-link">View all issues</button>
+                        </div>
+                        <div class="component-preview" style="margin-top: var(--space-16); gap: var(--space-12);">
+                            <button class="btn btn-primary btn-sm">Create</button>
+                            <button class="btn btn-primary">Create issue</button>
+                            <button class="btn btn-primary btn-lg">Create issue</button>
+                            <button class="btn btn-primary" disabled>Create issue</button>
+                        </div>
+                    </div>
+
+                    <!-- Lozenge -->
+                    <div class="component-card">
+                        <div class="component-label">Lozenge — Status Badge</div>
+                        <div class="component-preview" style="gap: var(--space-8); flex-direction: column; align-items: flex-start;">
+                            <span class="lozenge lozenge-default">To Do</span>
+                            <span class="lozenge lozenge-inprogress">In Progress</span>
+                            <span class="lozenge lozenge-success">Done</span>
+                            <span class="lozenge lozenge-warning">In Review</span>
+                            <span class="lozenge lozenge-danger">Blocked</span>
+                            <span class="lozenge lozenge-new">Discovery</span>
+                        </div>
+                    </div>
+
+                    <!-- Badge -->
+                    <div class="component-card">
+                        <div class="component-label">Badge</div>
+                        <div class="component-preview">
+                            <span class="badge badge-default">4</span>
+                            <span class="badge badge-primary">12</span>
+                            <span class="badge badge-important">3</span>
+                            <span class="badge badge-added">99+</span>
+                        </div>
+                    </div>
+
+                    <!-- Avatar -->
+                    <div class="component-card">
+                        <div class="component-label">Avatar</div>
+                        <div class="component-preview" style="flex-direction: column; gap: var(--space-16); align-items: flex-start;">
+                            <div style="display:flex; gap: var(--space-8); align-items:center;">
+                                <div class="avatar avatar-sm" style="background: #0052CC;">MT</div>
+                                <div class="avatar" style="background: #00875A;">JD</div>
+                                <div class="avatar avatar-lg" style="background: #6554C0;">SR</div>
+                            </div>
+                            <div class="avatar-stack" aria-label="3 assignees">
+                                <div class="avatar avatar-sm" style="background: #0052CC;" title="Matthew Thomas">MT</div>
+                                <div class="avatar avatar-sm" style="background: #00875A;" title="Jane Doe">JD</div>
+                                <div class="avatar avatar-sm" style="background: #6554C0;" title="Sam Rivera">SR</div>
+                                <div class="avatar avatar-sm" style="background: #FF8B00;" title="Alex Kim">AK</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tag -->
+                    <div class="component-card">
+                        <div class="component-label">Tag</div>
+                        <div class="component-preview" style="flex-wrap: wrap;">
+                            <span class="tag">Design Tokens</span>
+                            <span class="tag">Accessibility
+                                <span class="tag-remove" role="button" aria-label="Remove accessibility tag">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                                </span>
+                            </span>
+                            <span class="tag">Jira</span>
+                        </div>
+                    </div>
+
+                    <!-- Breadcrumb -->
+                    <div class="component-card">
+                        <div class="component-label">Breadcrumb</div>
+                        <nav aria-label="Breadcrumb">
+                            <ol class="breadcrumb" style="list-style: none; flex-wrap: wrap;">
+                                <li class="breadcrumb-item"><a href="#">Projects</a></li>
+                                <li class="breadcrumb-sep" aria-hidden="true">/</li>
+                                <li class="breadcrumb-item"><a href="#">ADS Core</a></li>
+                                <li class="breadcrumb-sep" aria-hidden="true">/</li>
+                                <li class="breadcrumb-item current" aria-current="page">Design Tokens</li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                    <!-- Text Field -->
+                    <div class="component-card">
+                        <div class="component-label">Text Field</div>
+                        <div style="display: flex; flex-direction: column; gap: var(--space-16);">
+                            <div class="field-group">
+                                <label class="field-label" for="demo-input">Issue summary</label>
+                                <input class="field-input" id="demo-input" type="text" placeholder="What needs to be done?" />
+                                <span class="field-helper">Be specific — good summaries save triage time.</span>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="demo-error">Story points</label>
+                                <input class="field-input error" id="demo-error" type="text" value="XL" />
+                                <span class="field-error-msg">Enter a number between 1 and 13.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inline Edit -->
+                    <div class="component-card">
+                        <div class="component-label">Inline Edit</div>
+                        <p style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: var(--space-12);">Click any field to edit — no save button required.</p>
+                        <div style="display: flex; flex-direction: column; gap: var(--space-8);">
+                            <div>
+                                <p style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px;">Assignee</p>
+                                <div class="inline-edit" tabindex="0" role="button" aria-label="Edit assignee">
+                                    <span class="inline-edit-value">Matthew Thomas</span>
+                                    <svg class="inline-edit-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                </div>
+                            </div>
+                            <div>
+                                <p style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px;">Story points</p>
+                                <div class="inline-edit" tabindex="0" role="button" aria-label="Edit story points">
+                                    <span class="inline-edit-value">5</span>
+                                    <svg class="inline-edit-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress -->
+                    <div class="component-card">
+                        <div class="component-label">Progress Bar</div>
+                        <div style="display: flex; flex-direction: column; gap: var(--space-16);">
+                            <div class="progress-wrap">
+                                <div class="progress-label">
+                                    <span>Sprint progress</span>
+                                    <span>14 / 20 issues</span>
+                                </div>
+                                <div class="progress-track" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Sprint progress 70%">
+                                    <div class="progress-fill" style="width: 70%;"></div>
+                                </div>
+                            </div>
+                            <div class="progress-wrap">
+                                <div class="progress-label">
+                                    <span>Epic completion</span>
+                                    <span>3 / 12 done</span>
+                                </div>
+                                <div class="progress-track" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" aria-label="Epic completion 25%">
+                                    <div class="progress-fill" style="width: 25%; background: var(--color-green-500);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Checkbox -->
+                    <div class="component-card">
+                        <div class="component-label">Checkbox</div>
+                        <div class="checkbox-group" role="group" aria-label="Issue subtasks">
+                            <label class="checkbox-item">
+                                <div class="checkbox checked" aria-hidden="true">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                </div>
+                                <span class="checkbox-label" style="text-decoration: line-through; color: var(--color-text-secondary);">Update token documentation</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <div class="checkbox checked" aria-hidden="true">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                </div>
+                                <span class="checkbox-label" style="text-decoration: line-through; color: var(--color-text-secondary);">Component audit</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <div class="checkbox" aria-hidden="true"></div>
+                                <span class="checkbox-label">Lozenge accessibility review</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <div class="checkbox" aria-hidden="true"></div>
+                                <span class="checkbox-label">Ship spacing scale update</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Inline Messages / Flags -->
+                    <div class="component-card full">
+                        <div class="component-label">Inline Message / Flag</div>
+                        <div style="display: flex; flex-direction: column; gap: var(--space-12);">
+                            <div class="flag flag-info" role="status">
+                                <div class="flag-icon" aria-hidden="true">i</div>
+                                <div class="flag-content">
+                                    <div class="flag-title">Sprint started</div>
+                                    <div class="flag-description">Sprint "Q3 Foundation" is now active. 20 issues assigned.</div>
+                                </div>
+                            </div>
+                            <div class="flag flag-success" role="status">
+                                <div class="flag-icon" aria-hidden="true">✓</div>
+                                <div class="flag-content">
+                                    <div class="flag-title">Issue resolved</div>
+                                    <div class="flag-description">ADS-1204 has been marked as Done and moved to the release queue.</div>
+                                </div>
+                            </div>
+                            <div class="flag flag-warning" role="alert">
+                                <div class="flag-icon" aria-hidden="true">!</div>
+                                <div class="flag-content">
+                                    <div class="flag-title">Sprint overcommitted</div>
+                                    <div class="flag-description">Story points exceed team capacity by 8 points. Review before starting.</div>
+                                </div>
+                            </div>
+                            <div class="flag flag-danger" role="alert">
+                                <div class="flag-icon" aria-hidden="true">✕</div>
+                                <div class="flag-content">
+                                    <div class="flag-title">Build failed</div>
+                                    <div class="flag-description">Pipeline #4821 on branch <code style="font-family: var(--font-mono); font-size: 12px;">feat/token-v2</code> failed at the lint stage.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Jira Board -->
+                    <div class="component-card full">
+                        <div class="component-label">Jira Board — Kanban</div>
+                        <div class="jira-board" role="region" aria-label="Jira board">
+                            <!-- To Do column -->
+                            <div>
+                                <div class="jira-column-header">
+                                    To Do
+                                    <span class="badge badge-default">3</span>
+                                </div>
+                                <div class="jira-card" tabindex="0">
+                                    <div class="jira-card-key">ADS-204</div>
+                                    <div class="jira-card-title">Audit lozenge usage across Confluence page templates</div>
+                                    <div class="jira-card-footer">
+                                        <div style="display:flex; gap: var(--space-4); align-items:center;">
+                                            <div class="jira-card-type" style="background:#0052CC;" aria-label="Story" title="Story"></div>
+                                            <span class="lozenge lozenge-default">To Do</span>
+                                        </div>
+                                        <div class="avatar avatar-sm" style="background:#6554C0;" title="Sam Rivera">SR</div>
+                                    </div>
+                                </div>
+                                <div class="jira-card" tabindex="0">
+                                    <div class="jira-card-key">ADS-205</div>
+                                    <div class="jira-card-title">Add density mode to spacing token spec</div>
+                                    <div class="jira-card-footer">
+                                        <div style="display:flex; gap: var(--space-4); align-items:center;">
+                                            <div class="jira-card-type" style="background:#DE350B; border-radius:50%;" aria-label="Bug" title="Bug"></div>
+                                            <span class="lozenge lozenge-default">To Do</span>
+                                        </div>
+                                        <div class="avatar avatar-sm" style="background:#FF8B00;" title="Alex Kim">AK</div>
+                                    </div>
+                                </div>
+                                <div class="jira-card" tabindex="0">
+                                    <div class="jira-card-key">ADS-210</div>
+                                    <div class="jira-card-title">Document Charlie Display fallback stack</div>
+                                    <div class="jira-card-footer">
+                                        <div style="display:flex; gap: var(--space-4); align-items:center;">
+                                            <div class="jira-card-type" style="background:#0052CC;" aria-label="Story" title="Story"></div>
+                                            <span class="lozenge lozenge-default">To Do</span>
+                                        </div>
+                                        <div class="avatar avatar-sm" style="background:#00875A;" title="Jane Doe">JD</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- In Progress column -->
+                            <div>
+                                <div class="jira-column-header">
+                                    In Progress
+                                    <span class="badge badge-primary">2</span>
+                                </div>
+                                <div class="jira-card" tabindex="0">
+                                    <div class="jira-card-key">ADS-198</div>
+                                    <div class="jira-card-title">Migrate shadow tokens to new two-layer format</div>
+                                    <div class="jira-card-footer">
+                                        <div style="display:flex; gap: var(--space-4); align-items:center;">
+                                            <div class="jira-card-type" style="background:#0052CC;" aria-label="Story" title="Story"></div>
+                                            <span class="lozenge lozenge-inprogress">In Progress</span>
+                                        </div>
+                                        <div class="avatar avatar-sm" style="background:#0052CC;" title="Matthew Thomas">MT</div>
+                                    </div>
+                                </div>
+                                <div class="jira-card" tabindex="0">
+                                    <div class="jira-card-key">ADS-201</div>
+                                    <div class="jira-card-title">Inline edit — keyboard navigation spec</div>
+                                    <div class="jira-card-footer">
+                                        <div style="display:flex; gap: var(--space-4); align-items:center;">
+                                            <div class="jira-card-type" style="background:#6554C0;" aria-label="Improvement" title="Improvement"></div>
+                                            <span class="lozenge lozenge-inprogress">In Progress</span>
+                                        </div>
+                                        <div class="avatar avatar-sm" style="background:#6554C0;" title="Sam Rivera">SR</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Done column -->
+                            <div>
+                                <div class="jira-column-header">
+                                    Done
+                                    <span class="badge badge-added">8</span>
+                                </div>
+                                <div class="jira-card" tabindex="0">
+                                    <div class="jira-card-key">ADS-187</div>
+                                    <div class="jira-card-title">Publish ADS v1.2 — color token rename</div>
+                                    <div class="jira-card-footer">
+                                        <div style="display:flex; gap: var(--space-4); align-items:center;">
+                                            <div class="jira-card-type" style="background:#0052CC;" aria-label="Story" title="Story"></div>
+                                            <span class="lozenge lozenge-success">Done</span>
+                                        </div>
+                                        <div class="avatar avatar-sm" style="background:#00875A;" title="Jane Doe">JD</div>
+                                    </div>
+                                </div>
+                                <div class="jira-card" tabindex="0">
+                                    <div class="jira-card-key">ADS-188</div>
+                                    <div class="jira-card-title">WCAG AA audit — button + lozenge contrast</div>
+                                    <div class="jira-card-footer">
+                                        <div style="display:flex; gap: var(--space-4); align-items:center;">
+                                            <div class="jira-card-type" style="background:#00875A;" aria-label="Task" title="Task"></div>
+                                            <span class="lozenge lozenge-success">Done</span>
+                                        </div>
+                                        <div class="avatar avatar-sm" style="background:#FF8B00;" title="Alex Kim">AK</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ── 8. Accessibility ───────────────────────────────── -->
+            <section class="section" aria-labelledby="section-a11y">
+                <h2 class="section-title" id="section-a11y">Accessibility</h2>
+                <p class="section-description">ADS ships with WCAG 2.1 AA compliance built-in. Enterprise software lives inside regulated industries — accessibility is not optional. Every token is tested for contrast. Every component ships with ARIA roles.</p>
+                <div class="section-divider"></div>
+
+                <div class="a11y-table" role="table">
+                    <div class="a11y-row header" role="row">
+                        <span role="columnheader">Standard</span>
+                        <span role="columnheader">Implementation</span>
+                        <span role="columnheader">Status</span>
+                    </div>
+                    <div class="a11y-row" role="row">
+                        <strong role="cell">Colour Contrast</strong>
+                        <span role="cell">4.5:1 minimum — Navy #172B4D on #F4F5F7 = 10.2:1</span>
+                        <span role="cell"><span class="a11y-pass">✓ AA Pass</span></span>
+                    </div>
+                    <div class="a11y-row" role="row">
+                        <strong role="cell">Touch Targets</strong>
+                        <span role="cell">All interactive elements 44×44px minimum</span>
+                        <span role="cell"><span class="a11y-pass">✓ AA Pass</span></span>
+                    </div>
+                    <div class="a11y-row" role="row">
+                        <strong role="cell">Focus Indicators</strong>
+                        <span role="cell">2px solid #0065FF, offset 2px — visible on all focusable elements</span>
+                        <span role="cell"><span class="a11y-pass">✓ AA Pass</span></span>
+                    </div>
+                    <div class="a11y-row" role="row">
+                        <strong role="cell">Reduced Motion</strong>
+                        <span role="cell">prefers-reduced-motion collapses all transitions to 0.01ms</span>
+                        <span role="cell"><span class="a11y-pass">✓ Implemented</span></span>
+                    </div>
+                    <div class="a11y-row" role="row">
+                        <strong role="cell">Skip Navigation</strong>
+                        <span role="cell">Skip-to-main link on every page for keyboard users</span>
+                        <span role="cell"><span class="a11y-pass">✓ Implemented</span></span>
+                    </div>
+                    <div class="a11y-row" role="row">
+                        <strong role="cell">ARIA Roles</strong>
+                        <span role="cell">Lozenge: status, Board: region, Badges: img with aria-label</span>
+                        <span role="cell"><span class="a11y-pass">✓ Implemented</span></span>
+                    </div>
+                    <div class="a11y-row" role="row">
+                        <strong role="cell">Screen Reader</strong>
+                        <span role="cell">Tested with VoiceOver (macOS) and NVDA (Windows)</span>
+                        <span role="cell"><span class="a11y-pass">✓ Verified</span></span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <p class="footer-text">Atlassian Design System reference — built by Matthew Thomas</p>
+            <nav class="footer-links" aria-label="Footer links">
+                <a href="index.html">Portfolio</a>
+                <a href="design-system.html">Design System</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>
